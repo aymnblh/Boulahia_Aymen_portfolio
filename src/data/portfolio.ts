@@ -96,7 +96,7 @@ export const UI = {
   },
   stats: [
     { value: '3 ans', label: { fr: "+ stage alterné (Mob&Tic)", en: '+ work-study (Mob&Tic)' } },
-    { value: 'IA Gen · n8n · MCP', label: { fr: 'domaine principal', en: 'core focus' } },
+    { value: 'IA & DATA', label: { fr: 'domaine principal', en: 'core focus' } },
     { value: 'FR / EN / AR', label: { fr: 'langues de travail', en: 'working languages' } },
   ],
   sections: {
