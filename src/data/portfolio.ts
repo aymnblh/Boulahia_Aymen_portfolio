@@ -301,7 +301,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'ai-products',
     categoryLabel: { fr: 'Data & Full-Stack', en: 'Data & Full-Stack' },
     status: { fr: 'Phase de test (Pilote) · Dépôt privé', en: 'Testing phase (Pilot) · Private repo' },
-    year: '2026',
+    year: '2025',
     summary: {
       fr: "Application SaaS pour directions, enseignants et parents (Web, Mobile & API) avec tableaux de bord mensuels et séparation stricte des données par école. Déployée sur Vercel en phase de test.",
       en: 'SaaS app for school directors, teachers, and parents (Web, Mobile & API) with monthly dashboards and strict data isolation per school. Live on Vercel in testing phase.',
