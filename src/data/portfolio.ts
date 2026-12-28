@@ -149,6 +149,29 @@ export const UI = {
       sendEmail: { fr: 'Envoyer un email', en: 'Send an email' },
       copyEmail: { fr: "Copier l'adresse", en: 'Copy email' },
       copied: { fr: 'Copié !', en: 'Copied!' },
+      form: {
+        title: { fr: 'Envoyer un message', en: 'Send a message' },
+        nameLabel: { fr: 'Votre nom', en: 'Your name' },
+        namePlaceholder: { fr: 'Ex. Sarah Martin', en: 'e.g. Sarah Martin' },
+        emailLabel: { fr: 'Votre email', en: 'Your email' },
+        emailPlaceholder: { fr: 'vous@exemple.com', en: 'you@example.com' },
+        messageLabel: { fr: 'Message', en: 'Message' },
+        messagePlaceholder: {
+          fr: 'Parlez-moi de votre projet ou opportunité...',
+          en: 'Tell me about your project or opportunity...',
+        },
+        submit: { fr: 'Envoyer', en: 'Send' },
+        sending: { fr: 'Envoi...', en: 'Sending...' },
+        success: {
+          fr: 'Message envoyé ! Je vous répondrai rapidement.',
+          en: 'Message sent! I will get back to you soon.',
+        },
+        error: {
+          fr: "Impossible d'envoyer pour le moment. Vous pouvez utiliser Gmail ou copier mon adresse.",
+          en: 'Could not send right now. You can open Gmail or copy my email address.',
+        },
+        openGmail: { fr: 'Ouvrir dans Gmail', en: 'Open in Gmail' },
+      },
     },
   },
   footer: {

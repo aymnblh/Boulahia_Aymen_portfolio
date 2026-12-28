@@ -35,6 +35,11 @@ export function App() {
   const [lang, setLang] = useState<Lang>('fr');
   const [activeFilter, setActiveFilter] = useState<ProjectCategory>('all');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [contactModalOpen, setContactModalOpen] = useState(false);
+  const [formName, setFormName] = useState('');
+  const [formEmail, setFormEmail] = useState('');
+  const [formMessage, setFormMessage] = useState('');
+  const [formStatus, setFormStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -46,11 +51,41 @@ export function App() {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setSelectedProject(null);
+        setContactModalOpen(false);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
+
+  const handleContactSubmit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setFormStatus('sending');
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${PROFILE.email}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: formName,
+          email: formEmail,
+          message: formMessage,
+          _subject: `Nouveau message portfolio — ${formName}`,
+        }),
+      });
+      if (!response.ok) {
+        throw new Error('Request failed');
+      }
+      setFormStatus('success');
+      setFormName('');
+      setFormEmail('');
+      setFormMessage('');
+    } catch {
+      setFormStatus('error');
+    }
+  };
 
   const filteredProjects =
     activeFilter === 'all'
@@ -365,10 +400,17 @@ export function App() {
               <div className="contact-email">{PROFILE.email}</div>
 
               <div className="contact-actions">
-                <a href={`mailto:${PROFILE.email}`} className="btn btn-primary">
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  onClick={() => {
+                    setFormStatus('idle');
+                    setContactModalOpen(true);
+                  }}
+                >
                   <Mail size={16} />
                   {UI.sections.contact.sendEmail[lang]}
-                </a>
+                </button>
                 <button
                   type="button"
                   className="btn btn-secondary"
@@ -523,6 +565,121 @@ export function App() {
                 </button>
               </div>
             </div>
+          </div>
+        </div>
+      )}
+      {/* Contact Modal */}
+      {contactModalOpen && (
+        <div
+          className="modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="contact-modal-title"
+          onClick={() => setContactModalOpen(false)}
+        >
+          <div
+            className="modal-panel"
+            style={{ maxWidth: 520 }}
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="modal-header">
+              <div>
+                <h3 id="contact-modal-title" className="project-title" style={{ fontSize: '1.35rem' }}>
+                  {UI.sections.contact.form.title[lang]}
+                </h3>
+                <p className="project-subtitle" style={{ marginBottom: 0 }}>
+                  {PROFILE.email}
+                </p>
+              </div>
+              <button
+                type="button"
+                className="modal-close"
+                aria-label={UI.sections.projects.closeModal[lang]}
+                onClick={() => setContactModalOpen(false)}
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <form className="contact-form" onSubmit={handleContactSubmit}>
+              <div className="form-field">
+                <label className="form-label" htmlFor="contact-name">
+                  {UI.sections.contact.form.nameLabel[lang]}
+                </label>
+                <input
+                  id="contact-name"
+                  type="text"
+                  required
+                  className="form-input"
+                  placeholder={UI.sections.contact.form.namePlaceholder[lang]}
+                  value={formName}
+                  onChange={(e) => setFormName(e.target.value)}
+                />
+              </div>
+
+              <div className="form-field">
+                <label className="form-label" htmlFor="contact-email">
+                  {UI.sections.contact.form.emailLabel[lang]}
+                </label>
+                <input
+                  id="contact-email"
+                  type="email"
+                  required
+                  className="form-input"
+                  placeholder={UI.sections.contact.form.emailPlaceholder[lang]}
+                  value={formEmail}
+                  onChange={(e) => setFormEmail(e.target.value)}
+                />
+              </div>
+
+              <div className="form-field">
+                <label className="form-label" htmlFor="contact-message">
+                  {UI.sections.contact.form.messageLabel[lang]}
+                </label>
+                <textarea
+                  id="contact-message"
+                  required
+                  className="form-textarea"
+                  placeholder={UI.sections.contact.form.messagePlaceholder[lang]}
+                  value={formMessage}
+                  onChange={(e) => setFormMessage(e.target.value)}
+                />
+              </div>
+
+              {formStatus === 'success' && (
+                <div className="form-status success">
+                  {UI.sections.contact.form.success[lang]}
+                </div>
+              )}
+
+              {formStatus === 'error' && (
+                <div className="form-status error">
+                  {UI.sections.contact.form.error[lang]}
+                </div>
+              )}
+
+              <div className="modal-footer" style={{ marginTop: 8 }}>
+                <a
+                  href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(PROFILE.email)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-secondary"
+                >
+                  <ExternalLink size={15} />
+                  {UI.sections.contact.form.openGmail[lang]}
+                </a>
+                <button
+                  type="submit"
+                  className="btn btn-primary"
+                  disabled={formStatus === 'sending'}
+                >
+                  <Mail size={16} />
+                  {formStatus === 'sending'
+                    ? UI.sections.contact.form.sending[lang]
+                    : UI.sections.contact.form.submit[lang]}
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       )}
