@@ -338,20 +338,20 @@ export const EXPERIENCES: ExperienceItem[] = [
     id: 'auto-entrepreneur',
     role: {
       fr: 'Auto-entrepreneur — Missions Data, IA & Automatisation',
-      en: 'Freelance Consultant — Data, AI & Automation',
+      en: 'Freelance — Data, AI & Automation',
     },
     company: 'Auto-entrepreneur · Freelance',
     period: { fr: 'Fév. 2025 – Présent', en: 'Feb 2025 – Present' },
     bullets: {
       fr: [
-        "Réalisation de missions ponctuelles en IA générative (chatbots métier, RAG) et automatisation de processus.",
-        "Création de workflows d'automatisation IA avec n8n et intégrations d'outils via MCP (Model Context Protocol).",
-        "Développement d'APIs FastAPI et de prototypes web sur mesure adaptés aux besoins clients.",
+        "Petites missions de création de chatbots IA et d'outils RAG pour des clients.",
+        "Mise en place d'automatisations avec n8n et connexion d'outils via MCP.",
+        "Développement d'APIs FastAPI et de petits prototypes web.",
       ],
       en: [
-        'Delivered short-term freelance missions in Generative AI (domain chatbots, RAG) and process automation.',
-        'Built AI automation workflows with n8n and custom tool integrations using MCP (Model Context Protocol).',
-        'Developed FastAPI backends and tailored web prototypes to ship usable solutions for clients.',
+        'Short freelance missions building AI chatbots and RAG tools for clients.',
+        'Built n8n automation workflows and connected tools using MCP.',
+        'Built FastAPI backends and small web prototypes.',
       ],
     },
     stack: ['Python', 'IA Générative', 'n8n', 'MCP', 'FastAPI', 'Docker'],
@@ -366,12 +366,12 @@ export const EXPERIENCES: ExperienceItem[] = [
     period: { fr: 'Janv. 2026 – Sept. 2026', en: 'Jan 2026 – Sep 2026' },
     bullets: {
       fr: [
-        'Immersion en entreprise sur des sujets mêlant traitement de données, automatisation et développement applicatif.',
-        'Collaboration avec les équipes techniques pour concevoir, tester et livrer des fonctionnalités concrètes.',
+        "Traitement de données, scripts d'automatisation et développement de fonctionnalités.",
+        'Travail en équipe sur le code, les tests et les livraisons.',
       ],
       en: [
-        'Hands-on industry experience across data processing, automation, and application development.',
-        'Collaborated with engineering teams to design, test, and ship practical features.',
+        'Data processing, automation scripts, and feature development.',
+        'Worked with the team on coding, testing, and releases.',
       ],
     },
     stack: ['Python', 'SQL', 'APIs REST', 'Data', 'Git'],
@@ -386,14 +386,14 @@ export const EXPERIENCES: ExperienceItem[] = [
     period: { fr: '2023 – 2025', en: '2023 – 2025' },
     bullets: {
       fr: [
-        "Conception et déploiement de solutions d'IA générative (chatbots métier, RAG / GraphRAG) et modélisation Machine Learning en Python.",
-        "Développement d'APIs FastAPI et d'interfaces web pour intégrer les modèles de données en production.",
-        'Structuration et exploitation de bases PostgreSQL et conteneurisation des services avec Docker.',
+        'Développement de chatbots IA (RAG / GraphRAG) et de modèles Machine Learning en Python.',
+        "Création d'APIs FastAPI et d'interfaces web pour utiliser les modèles au quotidien.",
+        'Gestion de bases PostgreSQL et déploiement avec Docker.',
       ],
       en: [
-        'Designed and deployed Generative AI solutions (domain chatbots, RAG / GraphRAG) and Python Machine Learning models.',
-        'Developed FastAPI services and web interfaces to integrate data models into production.',
-        'Structured and queried PostgreSQL databases and containerized services with Docker.',
+        'Built AI chatbots (RAG / GraphRAG) and Python Machine Learning models.',
+        'Created FastAPI services and web interfaces to use the models day to day.',
+        'Managed PostgreSQL databases and deployed services with Docker.',
       ],
     },
     stack: ['Python', 'IA Générative', 'Scikit-Learn', 'FastAPI', 'PostgreSQL', 'Docker'],
@@ -408,16 +408,16 @@ export const EXPERIENCES: ExperienceItem[] = [
     period: { fr: '2022 – 2023', en: '2022 – 2023' },
     bullets: {
       fr: [
-        'Développement d’algorithmes NLP et traitement automatique de données non structurées.',
-        'Mise en place d’architectures RAG et GraphRAG s’appuyant sur des graphes de connaissances (Neo4j).',
-        'Fine-tuning de modèles Transformers et optimisation des métriques de performance.',
-        'Création de tableaux de bord décisionnels et restitution aux équipes métiers.',
+        'Traitement de textes et données non structurées en Python (NLP).',
+        'Mise en place de pipelines RAG et GraphRAG avec Neo4j.',
+        'Fine-tuning de modèles Transformers et suivi des résultats.',
+        'Création de tableaux de bord pour les équipes métier.',
       ],
       en: [
-        'Developed NLP algorithms and automated processing pipelines for unstructured data.',
-        'Built RAG and GraphRAG architectures powered by Neo4j knowledge graphs.',
-        'Fine-tuned Transformer models and optimized evaluation metrics.',
-        'Created executive dashboards and presented actionable insights to stakeholders.',
+        'Processed text and unstructured data in Python (NLP).',
+        'Built RAG and GraphRAG pipelines with Neo4j.',
+        'Fine-tuned Transformer models and tracked evaluation metrics.',
+        'Built dashboards for business teams.',
       ],
     },
     stack: ['Python', 'PyTorch', 'GraphRAG', 'Neo4j', 'Hugging Face', 'Transformers', 'SQL'],
@@ -432,12 +432,12 @@ export const EXPERIENCES: ExperienceItem[] = [
     period: { fr: '2020 – 2022', en: '2020 – 2022' },
     bullets: {
       fr: [
-        'Gestion opérationnelle de campagnes Meta Ads / sponsoring, suivi des commandes et relation client à temps partiel.',
-        'Suivi des indicateurs de vente, analyse des performances publicitaires et reporting activité.',
+        'Gestion de campagnes Meta Ads, suivi des commandes et support client (temps partiel).',
+        'Suivi des ventes, des résultats publicitaires et reporting régulier.',
       ],
       en: [
-        'Part-time management of Meta Ads / sponsored campaigns, order operations, and customer follow-up.',
-        'Tracked sales KPIs, analyzed ad campaign performance, and built activity reports.',
+        'Ran Meta Ads campaigns, tracked orders, and handled customer follow-up (part-time).',
+        'Tracked sales, ad performance, and regular reporting.',
       ],
     },
     stack: ['Meta Ads', 'Analytics', 'Suivi KPI', 'Reporting', 'E-commerce'],
