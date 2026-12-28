@@ -335,26 +335,26 @@ export const PROJECTS: ProjectItem[] = [
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
-    id: 'extranet-freelance',
+    id: 'auto-entrepreneur',
     role: {
-      fr: 'Consultant Data, IA Générative & Automatisation',
-      en: 'Data, Generative AI & Automation Consultant',
+      fr: 'Auto-entrepreneur — Missions Data, IA & Automatisation',
+      en: 'Freelance Consultant — Data, AI & Automation',
     },
-    company: 'Extranet & Missions Indépendantes',
-    period: { fr: '2023 – Présent', en: '2023 – Present' },
+    company: 'Auto-entrepreneur · Freelance',
+    period: { fr: 'Fév. 2025 – Présent', en: 'Feb 2025 – Present' },
     bullets: {
       fr: [
-        "Conception de solutions d'IA générative (chatbots métier, RAG / GraphRAG) et modélisation Machine Learning en Python.",
+        "Réalisation de missions ponctuelles en IA générative (chatbots métier, RAG) et automatisation de processus.",
         "Création de workflows d'automatisation IA avec n8n et intégrations d'outils via MCP (Model Context Protocol).",
-        "Développement d'APIs FastAPI et d'interfaces web pour rendre les modèles et automatisations directement exploitables.",
+        "Développement d'APIs FastAPI et de prototypes web sur mesure adaptés aux besoins clients.",
       ],
       en: [
-        'Built Generative AI solutions (domain chatbots, RAG / GraphRAG) and Python Machine Learning models.',
-        'Designed AI automation workflows with n8n and tool integrations using MCP (Model Context Protocol).',
-        'Developed FastAPI backends and web interfaces to turn models and automations into usable products.',
+        'Delivered short-term freelance missions in Generative AI (domain chatbots, RAG) and process automation.',
+        'Built AI automation workflows with n8n and custom tool integrations using MCP (Model Context Protocol).',
+        'Developed FastAPI backends and tailored web prototypes to ship usable solutions for clients.',
       ],
     },
-    stack: ['Python', 'IA Générative', 'n8n', 'MCP', 'Scikit-Learn', 'FastAPI', 'PostgreSQL', 'Docker'],
+    stack: ['Python', 'IA Générative', 'n8n', 'MCP', 'FastAPI', 'Docker'],
   },
   {
     id: 'mobtic',
@@ -375,6 +375,28 @@ export const EXPERIENCES: ExperienceItem[] = [
       ],
     },
     stack: ['Python', 'SQL', 'APIs REST', 'Data', 'Git'],
+  },
+  {
+    id: 'extranet',
+    role: {
+      fr: 'Ingénieur Data & IA',
+      en: 'Data & AI Engineer',
+    },
+    company: 'Extranet',
+    period: { fr: '2023 – 2025', en: '2023 – 2025' },
+    bullets: {
+      fr: [
+        "Conception et déploiement de solutions d'IA générative (chatbots métier, RAG / GraphRAG) et modélisation Machine Learning en Python.",
+        "Développement d'APIs FastAPI et d'interfaces web pour intégrer les modèles de données en production.",
+        'Structuration et exploitation de bases PostgreSQL et conteneurisation des services avec Docker.',
+      ],
+      en: [
+        'Designed and deployed Generative AI solutions (domain chatbots, RAG / GraphRAG) and Python Machine Learning models.',
+        'Developed FastAPI services and web interfaces to integrate data models into production.',
+        'Structured and queried PostgreSQL databases and containerized services with Docker.',
+      ],
+    },
+    stack: ['Python', 'IA Générative', 'Scikit-Learn', 'FastAPI', 'PostgreSQL', 'Docker'],
   },
   {
     id: 'atdd',
